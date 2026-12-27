@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3 Stripe Track Scanner</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="kicker">3 Stripe Motorsport</span>
+        <h1>Track Scanner</h1>
+      </header>
+
+      <!-- Stap 1: Navigeer -->
+      <section id="step-navigate">
+        <p class="hint">
+          Open de iRacing tracks pagina om je tracks te scannen.
+        </p>
+        <button id="openTracks" type="button">
+          Open iRacing tracks pagina
+        </button>
+        <button id="openStandalone" type="button" class="secondary">
+          Open scanner in vaste tab
+        </button>
+        <p class="hint secondary" style="margin-top:8px">
+          Of scan de <strong>huidige pagina</strong> als je al op de iRacing tracks pagina bent.
+        </p>
+        <button id="scanCurrent" type="button" class="secondary">
+          Scan huidige pagina
+        </button>
+      </section>
+
+      <!-- Stap 2: Scan resultaat -->
+      <section id="step-result" class="result" hidden>
+        <div class="stats">
+          <div>
+            <strong id="ownedCount">0</strong>
+            <span>tracks gevonden</span>
+          </div>
+          <div>
+            <strong id="custIdDisplay">—</strong>
+            <span>iRacing ID</span>
+          </div>
+          <div>
+            <strong id="userNameDisplay">—</strong>
+            <span>ingelogd als</span>
+          </div>
+        </div>
+
+        <div id="uploadStatus" class="upload-status" hidden>
+          <div class="spinner"></div>
+          <span id="uploadMessage">Bezig met uploaden...</span>
+        </div>
+
+        <div id="uploadResult" class="upload-result" hidden>
+          <div class="upload-success">
+            <span class="checkmark">✓</span>
+            <span id="uploadSummary"></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="uploadBtn" type="button" class="primary">
+            Upload naar 3 Stripe
+          </button>
+          <button id="copyBtn" type="button" class="secondary">
+            Kopieer export
+          </button>
+        </div>
+        <div class="actions" style="margin-top:4px">
+          <button id="copyDebugBtn" type="button" class="secondary">
+            Kopieer debug info
+          </button>
+          <button id="rescanBtn" type="button" class="linklike">
+            ← Opnieuw scannen
+          </button>
+        </div>
+
+        <details>
+          <summary>Bekijk export data</summary>
+          <textarea id="exportText" spellcheck="false" readonly></textarea>
+        </details>
+      </section>
+
+      <!-- Stap 3: Fout/lege state -->
+      <section id="step-empty" hidden>
+        <div class="empty-state">
+          <p class="hint">Geen tracks gevonden op deze pagina.</p>
+          <p class="hint secondary">
+            Navigeer naar de <strong>iRacing tracks pagina</strong> of klik hieronder.
+          </p>
+          <button id="openTracksFromEmpty" type="button" class="primary" style="margin-top:6px">
+            Open iRacing tracks pagina
+          </button>
+          <button id="rescanFromEmpty" type="button" class="secondary" style="margin-top:4px">
+            Scan huidige pagina opnieuw
+          </button>
+        </div>
+      </section>
+
+      <p id="status" class="status"></p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
